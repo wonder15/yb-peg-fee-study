@@ -1,0 +1,60 @@
+== Runs where price_scale got stuck (max 7-day gap > 20%), per grid
+  noise_case1_first_propamm                  stuck   0/  5   YB APY normal runs   7.67%  stuck runs    n/a 
+  noise_control_case1_params_oracle_tape     stuck   1/  5   YB APY normal runs   7.46%  stuck runs   8.47%
+  noise_case2_repro                          stuck   0/  5   YB APY normal runs   8.83%  stuck runs    n/a 
+  noise_nov21_policy1508_yb_current          stuck   3/  5   YB APY normal runs   9.06%  stuck runs   7.07%
+  noise_nov21_policy1525_yb_prop60           stuck   0/  5   YB APY normal runs   6.86%  stuck runs    n/a 
+  noise_nov21_policy1508aware_yb_current     stuck   2/  5   YB APY normal runs   9.16%  stuck runs   7.73%
+  r3_peg_aware_k_x_base                      stuck  79/240   YB APY normal runs   5.01%  stuck runs   5.49%
+  r3_peg_aware_k_ext                         stuck  77/ 90   YB APY normal runs   8.93%  stuck runs   9.59%
+  r3_flat_base_fine                          stuck  17/ 40   YB APY normal runs   9.18%  stuck runs   6.97%
+  r3_peg_unaware_base                        stuck  12/ 30   YB APY normal runs   4.37%  stuck runs   6.42%
+  r3_driver_crvusd_base                      stuck   9/ 30   YB APY normal runs   5.12%  stuck runs   6.42%
+
+== Case 3 grid: stuck runs per cell (of 5 hurdles). Rows base_fee, columns peg_k
+  base   -2.0  -1.0  -0.5   0.0   0.5   1.0   2.0   4.0
+ 0.40%      5     5     5     5     5     5     5     5
+ 0.50%      5     5     3     3     4     4     5     5
+ 0.60%      1     0     0     0     0     1     1     2
+ 0.70%      0     0     0     0     0     0     0     0
+ 0.80%      0     0     0     0     0     0     0     0
+ 0.90%      0     0     0     0     0     0     0     0
+
+== Flat-fee control: stuck runs per base fee (of 5)
+  flat 0.50%: stuck 3/5; YB normal-run mean  10.53%
+  flat 0.52%: stuck 2/5; YB normal-run mean  10.29%
+  flat 0.54%: stuck 3/5; YB normal-run mean   9.63%
+  flat 0.55%: stuck 3/5; YB normal-run mean   9.17%
+  flat 0.56%: stuck 3/5; YB normal-run mean   9.13%
+  flat 0.58%: stuck 1/5; YB normal-run mean   9.15%
+  flat 0.60%: stuck 0/5; YB normal-run mean   8.83%
+  flat 0.62%: stuck 2/5; YB normal-run mean   7.55%
+
+== peg_k extension: stuck runs per cell (of 5)
+  base    -12    -8    -6    -4    -3    -2
+ 0.55%      5     5     5     5     5     5
+ 0.60%      5     5     5     5     4     1
+ 0.65%      5     5     5     4     2     1
+
+== Key comparisons restricted to hurdles where neither run is stuck (paired)
+  case 3 (0.60%, k -2) vs case 2         +0.95 pt over 4 hurdles (wins 4/4, range +0.43..+1.15); stuck: A 1/5, B 0/5
+  case 3 (0.60%, k -2) vs flat 0.55%     -0.00 pt over 2 hurdles (wins 1/2, range -0.12..+0.12); stuck: A 1/5, B 3/5
+  case 3 (0.60%, k -3) vs flat 0.52%     -1.18 pt over 1 hurdles (wins 0/1, range -1.18..-1.18); stuck: A 4/5, B 2/5
+  1525 vs 1508 fees, YB current          -1.00 pt over 2 hurdles (wins 0/2, range -1.16..-0.84); stuck: A 0/5, B 3/5
+  1525 vs 1508 fees, YB prop 60          -0.81 pt over 5 hurdles (wins 0/5, range -1.17..-0.16); stuck: A 0/5, B 0/5
+
+== Matched-average control in the never-stuck zone: peg_k = -2 vs a flat fee at the same time-averaged fee
+  base 0.70%: k -2   7.46% | flat 0.645%   7.67% | flat 0.70%   6.58%  (stuck: 0, 1, 0 of 5)
+     k -2 vs flat at the same average fee: -0.21 pt (wins 1/5, range -0.55..+0.03)
+     k -2 vs flat at the base fee:         +0.88 pt (wins 5/5, range +0.22..+1.98)
+  base 0.80%: k -2   5.49% | flat 0.745%   5.24% | flat 0.80%   3.95%  (stuck: 0, 0, 0 of 5)
+     k -2 vs flat at the same average fee: +0.24 pt (wins 3/5, range -0.62..+1.46)
+     k -2 vs flat at the base fee:         +1.54 pt (wins 5/5, range +0.82..+2.21)
+  base 0.90%: k -2   3.53% | flat 0.845%   2.89% | flat 0.90%   1.71%  (stuck: 0, 0, 0 of 5)
+     k -2 vs flat at the same average fee: +0.64 pt (wins 5/5, range +0.22..+1.30)
+     k -2 vs flat at the base fee:         +1.82 pt (wins 5/5, range +1.08..+2.22)
+
+== Trade-cost check: base 0.60%, peg_k -2 vs 0, arbitrageur pays gas per trade (baseline: 0)
+  gas 0:  k -2   9.70% (65617 trades)  k 0   8.83% (32637 trades)  diff +0.88 pt (wins 5/5, range +0.43..+1.15)
+  gas 1:  k -2   9.61% (63507 trades)  k 0   9.27% (32936 trades)  diff +0.35 pt (wins 5/5, range +0.29..+0.44)  stuck 1, 1
+  gas 5:  k -2   5.62% (47200 trades)  k 0   6.08% (26573 trades)  diff -0.46 pt (wins 1/5, range -1.13..+0.25)  stuck 5, 5

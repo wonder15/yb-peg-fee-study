@@ -1,0 +1,96 @@
+== c3b_disc_lin.toml
+   -id = "case2-repro-team-config"
+   -evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean/arb_evaluator_f64"
+   +id = "c3b-disc-lin"
+   +evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean-peg2/arb_evaluator_f64"
+   -workers = 1
+   -metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "apy_net_gm60", "trades", "n_rebalances", "max_7d_rel_price_diff", "tw_avg_pool_f
+   +workers = 8
+   +metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "trades", "n_rebalances", "max_7d_rel_price_diff", "avg_rel_price_diff", "tw_avg_
+   -id = "report_lean"
+   -header = "../../curve-fx-sim/twocrypto-cpp/include/pools/twocrypto_fx/policies/report_lean.hpp"
+   -parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s"]
+   +id = "report_lean_peg2"
+   +header = "../policies/report_lean_peg2.hpp"
+   +parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s", "peg_k",
+   -policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0]
+   -pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   +pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +
+   +[candidate.axes]
+   +"policy_params.0" = [0.0055, 0.006, 0.0065]
+   +"policy_params.9" = [-1.0, -2.0, -3.0, -4.0]
+   +"policy_params.13" = [0.0, 0.0045, 0.005]
+   +"pool.costs.entry_edge_bps" = [1.000, 1.050, 1.100, 1.150, 1.200, 1.250, 1.300, 1.350, 1.400, 1.450, 1.500, 1.550, 1.600, 1.650, 1.700, 1.750, 1.800, 1.850, 1.900, 1.950
+== c3b_disc_knee.toml
+   -id = "case2-repro-team-config"
+   -evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean/arb_evaluator_f64"
+   +id = "c3b-disc-knee"
+   +evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean-peg2/arb_evaluator_f64"
+   -workers = 1
+   -metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "apy_net_gm60", "trades", "n_rebalances", "max_7d_rel_price_diff", "tw_avg_pool_f
+   +workers = 8
+   +metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "trades", "n_rebalances", "max_7d_rel_price_diff", "avg_rel_price_diff", "tw_avg_
+   -id = "report_lean"
+   -header = "../../curve-fx-sim/twocrypto-cpp/include/pools/twocrypto_fx/policies/report_lean.hpp"
+   -parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s"]
+   +id = "report_lean_peg2"
+   +header = "../policies/report_lean_peg2.hpp"
+   +parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s", "peg_k",
+   -policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0]
+   -pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   +pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +
+   +[candidate.axes]
+   +"policy_params.0" = [0.0055, 0.006, 0.0065]
+   +"policy_params.9" = [-2.0, -3.0, -4.0]
+   +"policy_params.10" = [15.0, 25.0, 40.0]
+   +"policy_params.11" = [0.0, 4.0]
+   +"pool.costs.entry_edge_bps" = [1.000, 1.050, 1.100, 1.150, 1.200, 1.250, 1.300, 1.350, 1.400, 1.450, 1.500, 1.550, 1.600, 1.650, 1.700, 1.750, 1.800, 1.850, 1.900, 1.950
+== c3b_disc_flat.toml
+   -id = "case2-repro-team-config"
+   -evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean/arb_evaluator_f64"
+   +id = "c3b-disc-flat"
+   +evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean-peg2/arb_evaluator_f64"
+   -workers = 1
+   -metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "apy_net_gm60", "trades", "n_rebalances", "max_7d_rel_price_diff", "tw_avg_pool_f
+   +workers = 8
+   +metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "trades", "n_rebalances", "max_7d_rel_price_diff", "avg_rel_price_diff", "tw_avg_
+   -id = "report_lean"
+   -header = "../../curve-fx-sim/twocrypto-cpp/include/pools/twocrypto_fx/policies/report_lean.hpp"
+   -parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s"]
+   +id = "report_lean_peg2"
+   +header = "../policies/report_lean_peg2.hpp"
+   +parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s", "peg_k",
+   -policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0]
+   -pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   +pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +
+   +[candidate.axes]
+   +"policy_params.0" = [0.005, 0.00525, 0.0055, 0.00575, 0.006, 0.00625, 0.0065]
+   +"pool.costs.entry_edge_bps" = [1.000, 1.050, 1.100, 1.150, 1.200, 1.250, 1.300, 1.350, 1.400, 1.450, 1.500, 1.550, 1.600, 1.650, 1.700, 1.750, 1.800, 1.850, 1.900, 1.950
+== c3b_disc_drv.toml
+   -id = "case2-repro-team-config"
+   -evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean/arb_evaluator_f64"
+   +id = "c3b-disc-drv"
+   +evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean-peg2/arb_evaluator_f64"
+   -workers = 1
+   -metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "apy_net_gm60", "trades", "n_rebalances", "max_7d_rel_price_diff", "tw_avg_pool_f
+   +workers = 8
+   +metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "trades", "n_rebalances", "max_7d_rel_price_diff", "avg_rel_price_diff", "tw_avg_
+   -id = "report_lean"
+   -header = "../../curve-fx-sim/twocrypto-cpp/include/pools/twocrypto_fx/policies/report_lean.hpp"
+   -parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s"]
+   +id = "report_lean_peg2"
+   +header = "../policies/report_lean_peg2.hpp"
+   +parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s", "peg_k",
+   -policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0]
+   -pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +policy_params = [0.006, 0.80, 0.02, 90.0, 5400.0, 10800.0, 0.0075, 0.005, 5400.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+   +pool = { donation_apy = 0.009, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_pr
+   +
+   +[candidate.axes]
+   +"pool.costs.entry_edge_bps" = [1.000, 1.050, 1.100, 1.150, 1.200, 1.250, 1.300, 1.350, 1.400, 1.450, 1.500, 1.550, 1.600, 1.650, 1.700, 1.750, 1.800, 1.850, 1.900, 1.950

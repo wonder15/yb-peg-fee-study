@@ -1,0 +1,17 @@
+J - case 2 on the 17 validation hurdles where neither is stuck: YB +0.40 pt (wins 14/17), TRD mean -1.2 bp
+A - case 2: no hurdle where neither is stuck
+discovery, 2660 runs: corr(YB APY, TRD mean) -0.72; corr(YB APY, log TRD mean) -0.36
+   stuck runs: YB APY 9.13%, TRD 327 bp (1641 runs); not stuck: 9.33%, 30 bp (1019 runs)
+top 12 cells by YB APY using only their non-stuck runs (>= 10 of 20):
+   base 0.550% k -8 floor 0.50%        10.69%  TRD   54.8 bp  (15/20 not stuck)
+   base 0.550% k -4 floor 0.50%        10.62%  TRD   51.4 bp  (16/20 not stuck)
+   base 0.525% k -1 floor 0.45%        10.58%  TRD   54.1 bp  (11/20 not stuck)
+   base 0.550% k -2 floor 0.50%        10.54%  TRD   47.7 bp  (14/20 not stuck)
+   base 0.550% k -1                    10.38%  TRD   38.6 bp  (10/20 not stuck)
+   base 0.550% k -3 floor 0.50%        10.33%  TRD   39.0 bp  (11/20 not stuck)
+   base 0.550% k -6 floor 0.50%        10.24%  TRD   46.6 bp  (11/20 not stuck)
+   base 0.575% k -8 floor 0.50%        10.23%  TRD   42.8 bp  (16/20 not stuck)
+   base 0.575% k -4 floor 0.50%        10.20%  TRD   40.4 bp  (17/20 not stuck)
+   base 0.575% k -6 floor 0.50%        10.12%  TRD   37.5 bp  (13/20 not stuck)
+   base 0.575% k -3 floor 0.50%         9.98%  TRD   34.1 bp  (13/20 not stuck)
+   base 0.600% k -8 floor 0.50%         9.84%  TRD   41.3 bp  (15/20 not stuck)

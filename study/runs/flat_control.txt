@@ -1,0 +1,29 @@
+== Flat base fee (peg_k = 0), mean over 5 entry hurdles
+  flat 0.50%: YB   7.82%  par   8.35%  LP   7.23%  per hurdle:  10.43%  10.62%   6.42%   5.72%   5.91%
+  flat 0.52%: YB   8.55%  par   9.10%  LP   7.90%  per hurdle:   9.67%  10.41%  10.80%   5.83%   6.05%
+  flat 0.54%: YB   7.42%  par   7.96%  LP   7.24%  per hurdle:   9.29%   9.97%   5.92%   5.97%   5.95%
+  flat 0.55%: YB   8.82%  par   9.37%  LP   8.52%  per hurdle:   9.22%   9.12%  10.22%   9.78%   5.78%
+  flat 0.56%: YB   7.99%  par   8.54%  LP   7.91%  per hurdle:   9.17%   9.09%   9.85%   6.06%   5.77%
+  flat 0.58%: YB   8.42%  par   8.96%  LP   8.55%  per hurdle:   8.57%   9.02%   9.12%   9.90%   5.48%
+  flat 0.60%: YB   8.83%  par   9.38%  LP   9.12%  per hurdle:   8.03%   8.10%   8.40%   9.69%   9.90%
+  flat 0.62%: YB   8.07%  par   8.62%  LP   8.77%  per hurdle:   7.22%   6.86%   8.56%   8.55%   9.18%
+
+== Depeg-scaled cells vs flat fees at the same (or nearby) average fee, YB APY paired by hurdle
+  base 0.60% peg_k -2 (YB   9.70%):
+     vs flat 0.54%: +2.28 pt (wins 3/5, range -0.72..+4.55)
+     vs flat 0.55%: +0.88 pt (wins 3/5, range -0.67..+4.71)
+     vs flat 0.56%: +1.71 pt (wins 3/5, range -0.29..+4.72)
+  base 0.60% peg_k -3 (YB  10.10%):
+     vs flat 0.50%: +2.28 pt (wins 3/5, range -0.63..+5.12)
+     vs flat 0.52%: +1.54 pt (wins 3/5, range -1.18..+5.01)
+     vs flat 0.54%: +2.67 pt (wins 5/5, range +0.03..+4.87)
+  base 0.55% peg_k -3 (YB  10.70%):
+     vs flat 0.50%: +2.88 pt (wins 3/5, range -0.40..+5.33)
+     vs flat 0.52%: +2.15 pt (wins 4/5, range -0.18..+5.22)
+  base 0.65% peg_k -4 (YB   9.29%):
+     vs flat 0.54%: +1.87 pt (wins 3/5, range -1.25..+4.31)
+     vs flat 0.55%: +0.46 pt (wins 1/5, range -0.98..+4.48)
+     vs flat 0.56%: +1.30 pt (wins 2/5, range -0.60..+4.49)
+
+== Best flat fee: 0.60% -> YB   8.83%
+   vs case 2's 0.60%: +0.00 pt (wins 0/5, range +0.00..+0.00)

@@ -1,0 +1,41 @@
+{
+ "before 1508": {
+  "block": 26291087,
+  "reserved_profit_fraction": 4500000000,
+  "mid_fee": 136000000,
+  "out_fee": 282000000,
+  "fee_gamma": 4961947600000000,
+  "A": 50000,
+  "ma_time": 600,
+  "admin_fee": 0,
+  "adjustment_step": 100000000,
+  "donation_duration": 604800,
+  "donation_shares_max_ratio": 100000000000000000
+ },
+ "after 1508": {
+  "block": 26316189,
+  "reserved_profit_fraction": 4300000000,
+  "mid_fee": 136000000,
+  "out_fee": 282000000,
+  "fee_gamma": 4961947600000000,
+  "A": 50000,
+  "ma_time": 600,
+  "admin_fee": 0,
+  "adjustment_step": 100000000,
+  "donation_duration": 604800,
+  "donation_shares_max_ratio": 100000000000000000
+ },
+ "after 1525": {
+  "block": 26481282,
+  "reserved_profit_fraction": 4300000000,
+  "mid_fee": 136000000,
+  "out_fee": 282000000,
+  "fee_gamma": 4961947600000000,
+  "A": 50000,
+  "ma_time": 600,
+  "admin_fee": 0,
+  "adjustment_step": 100000000,
+  "donation_duration": 604800,
+  "donation_shares_max_ratio": 100000000000000000
+ }
+}

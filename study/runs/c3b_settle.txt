@@ -1,0 +1,6 @@
+== arb settles 0 s after the block: reference   8.88% (sd 0.74, stuck  1/20)
+   cell1:  10.93% (sd 0.41, stuck 20/20)  vs reference +2.06 pt [95% CI +1.85, +2.25] wins 20/20 (sign p 0.000)
+   cell4:  10.44% (sd 0.53, stuck  6/20)  vs reference +1.56 pt [95% CI +1.33, +1.78] wins 20/20 (sign p 0.000)
+== arb settles 2 s after the block: reference   8.84% (sd 0.78, stuck  1/20)
+   cell1:  10.80% (sd 0.50, stuck 20/20)  vs reference +1.97 pt [95% CI +1.70, +2.24] wins 20/20 (sign p 0.000)
+   cell4:  10.42% (sd 0.99, stuck  6/20)  vs reference +1.58 pt [95% CI +0.99, +1.96] wins 19/20 (sign p 0.000)

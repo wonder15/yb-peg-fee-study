@@ -1,0 +1,25 @@
+== cell 1: base 0.55% k -3 knee 15bp floor 0.00%
+   base fee actually used: = base 0.0% of the time; below base 76.6%; at or under 0.10% 7.02%; min 0.100%; time-average 0.483%
+   vs flat at its own base (0.55%): +1.88 pt [95% CI +1.02, +2.85] wins 19/20 (sign p 0.000)
+     hurdles where neither is stuck: 0
+   stuck: cell 20/20, flat 10/20
+== cell 2: base 0.55% k -3 knee 0bp floor 0.00%
+   base fee actually used: = base 0.0% of the time; below base 76.6%; at or under 0.10% 7.02%; min 0.001%; time-average 0.476%
+   vs flat at its own base (0.55%): +1.67 pt [95% CI +0.82, +2.62] wins 19/20 (sign p 0.000)
+     hurdles where neither is stuck: 0
+   stuck: cell 20/20, flat 10/20
+== cell 3: base 0.55% k -2 knee 25bp floor 0.00%
+   base fee actually used: = base 0.0% of the time; below base 76.6%; at or under 0.10% 2.57%; min 0.050%; time-average 0.496%
+   vs flat at its own base (0.55%): +1.54 pt [95% CI +0.72, +2.43] wins 17/20 (sign p 0.003)
+     hurdles where neither is stuck: 2
+   stuck: cell 18/20, flat 10/20
+== cell 4: base 0.55% k -4 knee 0bp floor 0.50%
+   base fee actually used: = base 0.0% of the time; below base 76.6%; at or under 0.10% 0.00%; min 0.500%; time-average 0.529%
+   vs flat at its own base (0.55%): +1.59 pt [95% CI +0.74, +2.53] wins 18/20 (sign p 0.000)
+     on the 9 hurdles where neither is stuck: +0.66 pt, wins 8/9
+   stuck: cell 8/20, flat 10/20
+== cell 5: base 0.55% k -2 knee 0bp floor 0.00%
+   base fee actually used: = base 0.0% of the time; below base 76.6%; at or under 0.10% 2.57%; min 0.001%; time-average 0.495%
+   vs flat at its own base (0.55%): +1.46 pt [95% CI +0.65, +2.35] wins 17/20 (sign p 0.003)
+     hurdles where neither is stuck: 1
+   stuck: cell 18/20, flat 10/20

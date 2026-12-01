@@ -1,0 +1,24 @@
+final YB growth: A 1.16420  B 1.09595  (A/B - 1 = +6.23%)
+first |A/B - 1| > 0.5%: 2025-04-09T17:30:11
+largest gap +6.65% at 2026-01-27T17:45:11
+  2025-03  gap  +0.00%  ETH   1822.9  price_scale A   1942.3 B   1943.1
+  2025-04  gap  -0.90%  ETH   1792.7  price_scale A   1792.2 B   1689.8
+  2025-05  gap  -0.91%  ETH   2529.5  price_scale A   2037.3 B   1776.2
+  2025-06  gap  -0.30%  ETH   2486.6  price_scale A   2492.9 B   1830.1
+  2025-07  gap  +0.29%  ETH   3694.5  price_scale A   3334.5 B   1848.5
+  2025-08  gap  +1.46%  ETH   4388.2  price_scale A   4428.9 B   1867.0  <== opens
+  2025-09  gap  +1.74%  ETH   4146.4  price_scale A   4147.4 B   1876.3
+  2025-10  gap  +3.36%  ETH   3848.1  price_scale A   3857.2 B   1904.6  <== opens
+  2025-11  gap  +4.98%  ETH   2993.4  price_scale A   3019.8 B   1943.0  <== opens
+  2025-12  gap  +6.30%  ETH   2967.7  price_scale A   2972.1 B   1972.3  <== opens
+  2026-01  gap  +6.30%  ETH   2444.8  price_scale A   2386.1 B   2002.0
+  2026-02  gap  +6.44%  ETH   1964.4  price_scale A   1903.8 B   1913.6
+  2026-03  gap  +6.34%  ETH   2104.0  price_scale A   2097.2 B   2097.6
+  2026-04  gap  +6.28%  ETH   2256.8  price_scale A   2259.4 B   2259.4
+  2026-05  gap  +6.27%  ETH   2004.4  price_scale A   2006.5 B   2006.1
+  2026-06  gap  +6.26%  ETH   1569.7  price_scale A   1571.2 B   1571.1
+  2026-07  gap  +6.23%  ETH   1860.4  price_scale A   1862.9 B   1863.0
+  2026-08  gap  +6.22%  ETH   2466.2  price_scale A   2092.5 B   2093.9
+  2026-09  gap  +6.22%  ETH   2683.3  price_scale A   2145.4 B   2146.7
+  2026-10  gap  +6.22%  ETH   2252.3  price_scale A   2288.1 B   2286.1
+  2026-11  gap  +6.23%  ETH   2122.5  price_scale A   2144.6 B   2144.9

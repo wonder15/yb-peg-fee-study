@@ -1,0 +1,30 @@
+== Single-run path noise: YB APY of each corner at each entry hurdle (1.0, 1.25, 1.5, 1.75, 2.0 bp)
+  case1_first_propamm                6.68%    7.07%    7.90%    8.18%    8.54%
+  case2_repro                        8.03%    8.10%    8.40%    9.69%    9.90%
+  nov21_policy1508_yb_current        8.87%    9.26%    9.48%    5.82%    5.92%
+  nov21_policy1525_yb_prop60         5.96%    5.89%    6.94%    7.11%    8.38%
+  case 3 grid, base 0.60% k 0        8.03%    8.10%    8.40%    9.69%    9.90%
+  case 3 grid, base 0.60% k -2       9.10%    9.24%    9.55%   10.11%   10.50%
+
+== peg_k extension (mean YB APY over 5 entry hurdles; paired vs peg_k = -2 at the same base fee)
+  base     -12.0     -8.0     -6.0     -4.0     -3.0     -2.0
+ 0.55%     9.73%   10.00%    9.86%    9.81%   10.70%    9.83%
+ 0.60%     9.19%    9.19%    9.71%    9.95%   10.10%    9.70%
+ 0.65%     8.81%    9.05%    8.98%    9.29%    8.65%    8.38%
+  base 0.55%: k -12 -0.10 pt ; k -8 +0.16 pt ; k -6 +0.03 pt ; k -4 -0.02 pt ; k -3 +0.87 pt 
+  base 0.60%: k -12 -0.51 pt ; k -8 -0.51 pt ; k -6 +0.01 pt ; k -4 +0.25 pt ; k -3 +0.39 pt 
+  base 0.65%: k -12 +0.44 pt ; k -8 +0.68 pt ; k -6 +0.61 pt ; k -4 +0.91 pt ; k -3 +0.28 pt 
+
+== Where case 3 (base 0.60%, peg_k -2) gains over case 2, by crvUSD depeg at the time (single path, hurdle 1.5)
+   contribution = sum of log YB growth in that regime, annualised over the whole window (pt/yr); adds to total
+      depeg regime   time |   case 2   case 3    diff | par diff | trades c2      c3
+          < -50 bp   0.5% |   -1.54    -1.00   +0.54 |   +0.61  |       657    8669
+     -50 .. -25 bp   1.8% |   +0.51    +0.62   +0.11 |   +0.07  |      1091   18447
+     -25 .. -10 bp  10.0% |   +1.53    +1.07   -0.46 |   -0.50  |      3807    9337
+      -10 .. -3 bp  24.2% |   +1.56    +1.73   +0.17 |   +0.17  |      5819    6949
+  >= -3 bp (≈ peg)  63.5% |   +6.01    +6.71   +0.69 |   +0.69  |     20239   21398
+
+== Feb 2026 subperiod (25 Jan .. 24 Feb), YB annualised: case 2 +11.16%  case 3 +16.15%  diff +4.99 pt; trades 2690 vs 24359
+== Feb 2026 subperiod (25 Jan .. 24 Feb), YB at par annualised: case 2 +21.51%  case 3 +27.01%  diff +5.50 pt; trades 2690 vs 24359
+== Total case 3 - case 2 on this path: +1.05 pt/yr, of which during depegs below -10 bp (12% of the time) +0.19, near peg (>= -3 bp, 63% of the time) +0.69
+

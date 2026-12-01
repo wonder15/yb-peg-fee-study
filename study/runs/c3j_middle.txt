@@ -1,0 +1,10 @@
+M  0.575% k-4 fl0.50: YB 10.24% (par 10.79%), TRD mean 51.6 bp, p99 450 bp, hours>1% 2154, stuck 5/20
+   vs case 2: YB +1.40 pt [95% CI +1.22, +1.56] wins 20/20 (sign p 0.000)
+              TRD mean +22.99 bp [95% CI +10.79, +35.85] wins 18/20 (sign p 0.000)
+              TRD p99  +132.66 bp [95% CI +16.95, +253.17] wins 16/20 (sign p 0.012)
+   vs mean of 6 placebos: +2.19 pt, wins 20/20; best placebo 9.31%
+C4 0.550% k-4 fl0.50: YB 10.50% (par 11.05%), TRD mean 86.4 bp, p99 646 bp, hours>1% 2805, stuck 8/20
+   vs case 2: YB +1.66 pt [95% CI +1.39, +1.91] wins 20/20 (sign p 0.000)
+              TRD mean +57.77 bp [95% CI +29.90, +94.63] wins 19/20 (sign p 0.000)
+              TRD p99  +329.29 bp [95% CI +157.14, +536.06] wins 18/20 (sign p 0.000)
+   vs mean of 6 placebos: +2.93 pt, wins 20/20; best placebo 8.52%

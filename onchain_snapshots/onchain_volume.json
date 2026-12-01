@@ -1,0 +1,61 @@
+{
+ "2026-09-15": {
+  "swaps": 5,
+  "crvusd_volume": 5e-18,
+  "hours": 6.0,
+  "swaps_per_day": 20.0,
+  "volume_per_day": 2e-17,
+  "top_senders": [
+   [
+    "0x832732f5afa15dbd74541aa093a98b2aa36eea69",
+    5
+   ]
+  ]
+ },
+ "2026-10-15": {
+  "swaps": 34,
+  "crvusd_volume": 836742.6469534647,
+  "hours": 6.0,
+  "swaps_per_day": 136.0,
+  "volume_per_day": 3346970.5878138593,
+  "top_senders": [
+   [
+    "0xec6fc9be2d5e505b40a2df8b0622cd25333823db",
+    20
+   ],
+   [
+    "0xd19ca96cf3b62a8eb201f69f8f4d8026c3e3993c",
+    5
+   ],
+   [
+    "0x433dd5ef2d88bf6d51d776c7b61aa1a56d24ab8b",
+    3
+   ],
+   [
+    "0x832732f5afa15dbd74541aa093a98b2aa36eea69",
+    2
+   ],
+   [
+    "0x05e436af41dce96ca73ac8619ec335249972470b",
+    1
+   ]
+  ]
+ },
+ "2026-11-28": {
+  "swaps": 9,
+  "crvusd_volume": 0.6835953677340175,
+  "hours": 6.0,
+  "swaps_per_day": 36.0,
+  "volume_per_day": 2.73438147093607,
+  "top_senders": [
+   [
+    "0x832732f5afa15dbd74541aa093a98b2aa36eea69",
+    5
+   ],
+   [
+    "0x8057e8454b124402c8260467844237d9ec9f2309",
+    4
+   ]
+  ]
+ }
+}

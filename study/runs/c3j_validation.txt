@@ -1,0 +1,69 @@
+== Case 3J VALIDATION: 20 hurdles never used for selection, gas 0.3 crvUSD/swap, paired by hurdle.
+arm                YB APY YB at par  TRD mean bp  TRD p99 bp  worst bp  hours >1%  stuck  LP net
+case 1     7.63% (sd 0.52)     7.63%      17.6       196.7       526        881   0/20   8.18%
+case 2     8.84% (sd 0.79)     9.40%      28.6       317.1       526       1230   2/20   9.09%
+J          9.20% (sd 0.81)     9.74%      24.5       260.2       497       1073   1/20   9.27%
+M         10.24% (sd 0.57)    10.79%      51.6       449.7       663       2154   5/20   9.45%
+A         10.59% (sd 0.49)    11.12%     143.0      1101.3      1283       3715  20/20   8.92%
+   (case 1's harness values the YB book at crvUSD = $1, so its YB APY equals its par APY; compare at par.)
+
+-- paired differences (row minus column), YB APY in pt; TRD in bp (negative = less discount = better)
+   J - case 2: YB +0.36 pt [95% CI +0.14, +0.58] wins 16/20 (sign p 0.012)
+               YB par +0.35 pt [95% CI +0.12, +0.56] wins 15/20 (sign p 0.041)
+               TRD mean -4.09 bp [95% CI -14.19, +5.20] wins 12/20 (sign p 0.503)
+               TRD p99  -56.83 bp [95% CI -155.46, +31.22] wins  9/20 (sign p 0.824)
+   J - case 1: YB +1.57 pt [95% CI +1.38, +1.78] wins 20/20 (sign p 0.000)
+               YB par +2.12 pt [95% CI +1.92, +2.32] wins 20/20 (sign p 0.000)
+               TRD mean +6.91 bp [95% CI +1.00, +14.96] wins 12/20 (sign p 0.503)
+               TRD p99  +63.53 bp [95% CI +5.73, +137.67] wins  9/20 (sign p 0.824)
+   case 2 - case 1: YB +1.21 pt [95% CI +1.02, +1.41] wins 20/20 (sign p 0.000)
+                    YB par +1.77 pt [95% CI +1.58, +1.96] wins 20/20 (sign p 0.000)
+                    TRD mean +11.00 bp [95% CI +2.86, +21.05] wins 12/20 (sign p 0.503)
+                    TRD p99  +120.36 bp [95% CI +35.03, +222.62] wins 11/20 (sign p 0.824)
+   M - case 2: YB +1.40 pt [95% CI +1.22, +1.56] wins 20/20 (sign p 0.000)
+               YB par +1.39 pt [95% CI +1.21, +1.56] wins 20/20 (sign p 0.000)
+               TRD mean +22.99 bp [95% CI +10.79, +35.85] wins 18/20 (sign p 0.000)
+               TRD p99  +132.66 bp [95% CI +16.95, +253.17] wins 16/20 (sign p 0.012)
+   M - case 1: YB +2.61 pt [95% CI +2.48, +2.74] wins 20/20 (sign p 0.000)
+               YB par +3.16 pt [95% CI +3.03, +3.29] wins 20/20 (sign p 0.000)
+               TRD mean +33.99 bp [95% CI +22.48, +46.18] wins 20/20 (sign p 0.000)
+               TRD p99  +253.02 bp [95% CI +162.21, +348.14] wins 20/20 (sign p 0.000)
+   A - case 2: YB +1.75 pt [95% CI +1.49, +2.01] wins 20/20 (sign p 0.000)
+               YB par +1.72 pt [95% CI +1.45, +1.98] wins 20/20 (sign p 0.000)
+               TRD mean +114.39 bp [95% CI +90.84, +146.84] wins 20/20 (sign p 0.000)
+               TRD p99  +784.19 bp [95% CI +654.06, +929.03] wins 20/20 (sign p 0.000)
+   J - A: YB -1.39 pt [95% CI -1.68, -1.09] wins  1/20 (sign p 0.000)
+          YB par -1.37 pt [95% CI -1.67, -1.07] wins  1/20 (sign p 0.000)
+          TRD mean -118.48 bp [95% CI -151.24, -93.64] wins  0/20 (sign p 0.000)
+          TRD p99  -841.02 bp [95% CI -985.72, -693.37] wins  0/20 (sign p 0.000)
+
+-- J vs its placebos (same fee cuts at other times)
+   vs shift +91 d            +0.13 pt [95% CI -0.14, +0.50] wins  8/20 (sign p 0.503)   (placebo 9.08%, stuck 8/20)
+   vs shift +182 d           +0.73 pt [95% CI +0.20, +1.36] wins 14/20 (sign p 0.115)   (placebo 8.47%, stuck 5/20)
+   vs shift +273 d           +1.93 pt [95% CI +0.91, +2.95] wins 10/20 (sign p 1.000)   (placebo 7.27%, stuck 10/20)
+   vs reversed               +0.04 pt [95% CI -0.12, +0.21] wins  8/20 (sign p 0.503)   (placebo 9.16%, stuck 3/20)
+   vs timed to ETH vol       +0.25 pt [95% CI -0.36, +0.94] wins  6/20 (sign p 0.115)   (placebo 8.96%, stuck 3/20)
+   vs timed against ETH vol  +0.29 pt [95% CI -0.04, +0.70] wins 10/20 (sign p 1.000)   (placebo 8.91%, stuck 3/20)
+   vs mean of 6 placebos: +0.56 pt, wins 13/20
+
+-- over the crvUSD path that occurred: YB growth by quarter (mean over the 20 hurdles, % not annualised)
+   quarter                  mean depeg   case 1   case 2        J        M        A
+   2025-03-24 .. 2025-07-01     +0.0bp   +3.06%   +3.14%   +3.18%   +3.61%   +3.72%
+   2025-07-01 .. 2025-10-01     +0.8bp   +1.45%   +1.81%   +1.85%   +2.16%   +2.12%
+   2025-10-01 .. 2026-01-01     +1.1bp   +3.96%   +4.46%   +4.43%   +4.65%   +4.70%
+   2026-01-01 .. 2026-04-01    +11.8bp   +1.74%   +2.48%   +2.81%   +2.98%   +3.39%
+   2026-04-01 .. 2026-07-01     +3.7bp   +0.92%   +1.51%   +1.68%   +1.86%   +2.12%
+   2026-07-01 .. 2026-10-01     +0.8bp   +0.76%   +1.04%   +1.08%   +1.19%   +1.08%
+   2026-10-01 .. 2026-11-10     +4.6bp   +0.25%   -0.62%   -0.63%   -0.48%   -0.59%
+-- YB log-growth earned in depeg hours (crvUSD < -10 bp, 8.5% of hours) vs the rest, annualised
+   case 1   depeg hours  +14.22%/yr   other hours   +6.72%/yr
+   case 2   depeg hours   +6.38%/yr   other hours   +8.54%/yr
+   J        depeg hours   +7.47%/yr   other hours   +8.82%/yr
+   M        depeg hours   +8.12%/yr   other hours   +9.79%/yr
+   A        depeg hours  +10.49%/yr   other hours   +9.93%/yr
+   (case 1's book is valued at crvUSD = $1, the others at the aggregator, so case 1's depeg-hour rate is not
+    comparable; compare case 2 / J / A among themselves.)
+-- where each schedule's gain over case 2 accrues: contribution to the annual log-growth gap, in pt
+   J - case 2: +0.35 pt = depeg hours +0.09 + other hours +0.26 (26% of the gain in the 8.5% of hours with a depeg)
+   M - case 2: +1.29 pt = depeg hours +0.15 + other hours +1.14 (11% of the gain in the 8.5% of hours with a depeg)
+   A - case 2: +1.63 pt = depeg hours +0.35 + other hours +1.28 (21% of the gain in the 8.5% of hours with a depeg)

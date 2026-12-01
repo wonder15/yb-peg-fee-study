@@ -1,0 +1,12 @@
+# Rebuilt or downloaded by reproduce_all.sh; never committed
+.tools/
+.snapshots/
+curve-fx-sim/
+yb-research-scripts/
+study/inputs/
+study/runs/*/
+study/runs/*.log
+study/runs_incl_hack/
+study/policies/signals/*.bin
+__pycache__/
+.DS_Store

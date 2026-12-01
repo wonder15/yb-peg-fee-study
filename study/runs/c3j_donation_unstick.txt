@@ -1,0 +1,30 @@
+refuel at 0.9%/yr of TVL adds 0.247 bp of vp per day once unlocked (7-day linear unlock)
+== $YB_ROOT/study/runs/c3b_disc_knee/trace30
+start       days  max gap step cost  buffer unlocked max  moves  burns  days of refuel per step         ended by
+2025-05-08    43   -22.5%     7.4bp   3.2bp       0.82bp     26     23                 17.0 d        price_scale (end gap -4.5%)
+2025-07-17    16   -16.5%     6.8bp   3.2bp       0.88bp     10      9                 14.5 d      market return (end gap -4.7%)
+2025-10-02     5   -10.7%     3.9bp   2.6bp       0.49bp      3      3                  5.1 d        price_scale (end gap -4.9%)
+2026-07-14     3   -11.6%     5.1bp   2.9bp       0.75bp      1      1                  9.0 d      market return (end gap -5.0%)
+2026-07-17    14   -11.4%     4.5bp   1.7bp       0.98bp      5      4                 11.3 d      market return (end gap -4.8%)
+2026-08-19    81   -32.4%    10.3bp   4.1bp       3.22bp     13     13                 25.4 d      market return (end gap -7.1%)
+
+== $YB_ROOT/study/runs/c3b_val_top4/trace9
+start       days  max gap step cost  buffer unlocked max  moves  burns  days of refuel per step         ended by
+2025-07-17    15   -15.5%     6.3bp   3.2bp       0.81bp     11      9                 12.5 d      market return (end gap -4.8%)
+2026-08-20    26   -14.8%     5.7bp   2.3bp       0.91bp     12     12                 14.0 d        price_scale (end gap -5.0%)
+2026-09-18    20   -16.4%     6.6bp   3.0bp       1.19bp      5      4                 14.6 d      market return (end gap -4.9%)
+
+== $YB_ROOT/study/runs/c3b_val_top1/trace0
+start       days  max gap step cost  buffer unlocked max  moves  burns  days of refuel per step         ended by
+2025-07-17     6   -14.2%     5.7bp   2.8bp       0.49bp      6      4                 11.7 d        price_scale (end gap -4.5%)
+2025-07-24     8   -13.9%     5.7bp   2.8bp       0.72bp      5      3                 11.8 d        price_scale (end gap -4.4%)
+2026-07-14     3   -11.6%     5.1bp   3.1bp       0.75bp      1      1                  8.2 d        price_scale (end gap -4.5%)
+2026-07-17    14   -11.3%     4.3bp   2.2bp       1.01bp      5      5                  8.5 d      market return (end gap -4.6%)
+2026-08-19    71   -27.0%     9.0bp   3.6bp       2.28bp     14     14                 21.8 d      market return (end gap -4.2%)
+
+== $YB_ROOT/study/runs/r3_flat_base_fine/trace18
+start       days  max gap step cost  buffer unlocked max  moves  burns  days of refuel per step         ended by
+2025-05-08    45   -28.4%     9.5bp   4.5bp       1.35bp     17     16                 20.0 d      market return (end gap -4.1%)
+2025-07-17    16   -16.2%     6.6bp   3.4bp       0.68bp     11      9                 12.9 d      market return (end gap -5.0%)
+2026-08-19    66   -23.8%     8.0bp   3.2bp       1.71bp     18     15                 19.4 d        price_scale (end gap -4.4%)
+

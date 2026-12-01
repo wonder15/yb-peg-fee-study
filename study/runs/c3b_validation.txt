@@ -1,0 +1,108 @@
+== Case 3b VALIDATION: 20 hurdles never used for selection, gas 0.3 crvUSD/swap. Paired by hurdle.
+reference (base 0.60%, no depeg term):   8.84% (sd 0.79, stuck  2/20)
+-- flat base fee
+   flat 0.500%:   7.30% (sd 2.04, stuck 17/20)  vs ref -1.54 pt [95% CI -2.57, -0.39] wins  5/20 (sign p 0.041)
+   flat 0.525%:   7.91% (sd 2.20, stuck 13/20)  vs ref -0.93 pt [95% CI -2.14, +0.33] wins  9/20 (sign p 0.824)
+   flat 0.550%:   8.92% (sd 1.81, stuck 10/20)  vs ref +0.08 pt [95% CI -0.97, +1.00] wins 14/20 (sign p 0.115)
+   flat 0.575%:   8.58% (sd 1.38, stuck  7/20)  vs ref -0.26 pt [95% CI -1.06, +0.43] wins 14/20 (sign p 0.115)
+   flat 0.600%:   8.84% (sd 0.79, stuck  2/20)  vs ref +0.00 pt [95% CI +0.00, +0.00] wins  0/20 (sign p 0.000)
+   flat 0.625%:   7.87% (sd 0.83, stuck  4/20)  vs ref -0.97 pt [95% CI -1.13, -0.81] wins  0/20 (sign p 0.000)
+   flat 0.650%:   7.06% (sd 0.82, stuck  3/20)  vs ref -1.78 pt [95% CI -2.14, -1.50] wins  0/20 (sign p 0.000)
+-- peg-aware price driver:   8.42% (sd 0.75, stuck  2/20)  vs ref -0.42 pt [95% CI -0.59, -0.26] wins  4/20 (sign p 0.012)
+
+== Selected cell 1: base 0.550% k -3 knee 15bp k2 +0 floor 0.00%  (time-averaged fee 0.483%)
+   real depeg signal:      10.80% (sd 0.48, stuck 20/20)
+   vs reference:          +1.96 pt [95% CI +1.71, +2.21] wins 20/20 (sign p 0.000)
+   vs flat 0.500% (same avg fee): +3.50 pt [95% CI +2.48, +4.42] wins 16/20 (sign p 0.012)
+   vs placebo shift +91 d            +2.58 pt [95% CI +1.70, +3.52] wins 20/20 (sign p 0.000)   (placebo itself   8.22% (sd 1.94, stuck 20/20))
+   vs placebo shift +182 d           +5.62 pt [95% CI +5.47, +5.77] wins 20/20 (sign p 0.000)   (placebo itself   5.18% (sd 0.22, stuck 20/20))
+   vs placebo shift +273 d           +4.98 pt [95% CI +4.73, +5.21] wins 20/20 (sign p 0.000)   (placebo itself   5.82% (sd 0.16, stuck 20/20))
+   vs placebo reversed               +4.06 pt [95% CI +3.13, +4.88] wins 20/20 (sign p 0.000)   (placebo itself   6.75% (sd 1.79, stuck 18/20))
+   vs placebo timed to ETH vol       +5.00 pt [95% CI +4.64, +5.34] wins 20/20 (sign p 0.000)   (placebo itself   5.80% (sd 0.40, stuck 20/20))
+   vs placebo timed against ETH vol  +4.24 pt [95% CI +3.82, +4.64] wins 20/20 (sign p 0.000)   (placebo itself   6.57% (sd 0.54, stuck 20/20))
+   vs mean of all 6 placebos: +4.41 pt, wins 20/20
+   where it comes from (cell - reference, mean over hurdles; APY terms in pt/yr):
+     fee income             31.870 vs     31.971  diff   -0.101
+     rebalancing cost       13.633 vs     13.594  diff   +0.039
+     arb take                3.614 vs      2.664  diff   +0.950
+     trades              64193.850 vs  32648.500  diff +31545.350
+     mean tracking gap       5.236 vs      1.717  diff   +3.519
+     stuck runs: cell 20/20, reference 2/20
+
+== Selected cell 2: base 0.550% k -3 knee 0bp k2 +0 floor 0.00%  (time-averaged fee 0.476%)
+   real depeg signal:      10.59% (sd 0.49, stuck 20/20)
+   vs reference:          +1.75 pt [95% CI +1.49, +2.01] wins 20/20 (sign p 0.000)
+   vs flat 0.500% (same avg fee): +3.28 pt [95% CI +2.29, +4.19] wins 16/20 (sign p 0.012)
+   vs placebo shift +91 d            +2.60 pt [95% CI +1.72, +3.55] wins 20/20 (sign p 0.000)   (placebo itself   7.99% (sd 1.99, stuck 20/20))
+   vs placebo shift +182 d           +5.40 pt [95% CI +5.25, +5.55] wins 20/20 (sign p 0.000)   (placebo itself   5.18% (sd 0.20, stuck 20/20))
+   vs placebo shift +273 d           +4.87 pt [95% CI +4.62, +5.10] wins 20/20 (sign p 0.000)   (placebo itself   5.72% (sd 0.19, stuck 20/20))
+   vs placebo reversed               +4.71 pt [95% CI +4.40, +5.02] wins 20/20 (sign p 0.000)   (placebo itself   5.88% (sd 0.38, stuck 20/20))
+   vs placebo timed to ETH vol       +5.08 pt [95% CI +4.73, +5.40] wins 20/20 (sign p 0.000)   (placebo itself   5.50% (sd 0.40, stuck 20/20))
+   vs placebo timed against ETH vol  +4.00 pt [95% CI +3.58, +4.40] wins 20/20 (sign p 0.000)   (placebo itself   6.59% (sd 0.58, stuck 20/20))
+   vs mean of all 6 placebos: +4.44 pt, wins 20/20
+   where it comes from (cell - reference, mean over hurdles; APY terms in pt/yr):
+     fee income             31.321 vs     31.971  diff   -0.649
+     rebalancing cost       13.375 vs     13.594  diff   -0.220
+     arb take                4.201 vs      2.664  diff   +1.537
+     trades             107713.900 vs  32648.500  diff +75065.400
+     mean tracking gap       5.086 vs      1.717  diff   +3.369
+     stuck runs: cell 20/20, reference 2/20
+
+== Selected cell 3: base 0.550% k -2 knee 25bp k2 +0 floor 0.00%  (time-averaged fee 0.497%)
+   real depeg signal:      10.45% (sd 1.06, stuck 18/20)
+   vs reference:          +1.62 pt [95% CI +0.96, +2.11] wins 19/20 (sign p 0.000)
+   vs flat 0.500% (same avg fee): +3.15 pt [95% CI +2.20, +4.05] wins 16/20 (sign p 0.012)
+   vs placebo shift +91 d            +3.16 pt [95% CI +2.32, +4.02] wins 20/20 (sign p 0.000)   (placebo itself   7.30% (sd 1.83, stuck 20/20))
+   vs placebo shift +182 d           +5.33 pt [95% CI +4.80, +5.71] wins 20/20 (sign p 0.000)   (placebo itself   5.13% (sd 0.24, stuck 20/20))
+   vs placebo shift +273 d           +4.53 pt [95% CI +4.04, +4.92] wins 20/20 (sign p 0.000)   (placebo itself   5.92% (sd 0.19, stuck 20/20))
+   vs placebo reversed               +2.94 pt [95% CI +1.93, +3.93] wins 19/20 (sign p 0.000)   (placebo itself   7.52% (sd 2.11, stuck 14/20))
+   vs placebo timed to ETH vol       +4.58 pt [95% CI +4.07, +5.04] wins 20/20 (sign p 0.000)   (placebo itself   5.87% (sd 0.39, stuck 20/20))
+   vs placebo timed against ETH vol  +2.98 pt [95% CI +2.37, +3.61] wins 20/20 (sign p 0.000)   (placebo itself   7.47% (sd 1.26, stuck 20/20))
+   vs mean of all 6 placebos: +3.92 pt, wins 20/20
+   where it comes from (cell - reference, mean over hurdles; APY terms in pt/yr):
+     fee income             30.720 vs     31.971  diff   -1.251
+     rebalancing cost       13.371 vs     13.594  diff   -0.223
+     arb take                3.501 vs      2.664  diff   +0.837
+     trades              63741.950 vs  32648.500  diff +31093.450
+     mean tracking gap       5.656 vs      1.717  diff   +3.940
+     stuck runs: cell 18/20, reference 2/20
+
+== Selected cell 4: base 0.550% k -4 knee 0bp k2 +0 floor 0.50%  (time-averaged fee 0.529%)
+   real depeg signal:      10.50% (sd 0.51, stuck  8/20)
+   vs reference:          +1.66 pt [95% CI +1.39, +1.91] wins 20/20 (sign p 0.000)
+   vs flat 0.525% (same avg fee): +2.59 pt [95% CI +1.50, +3.62] wins 15/20 (sign p 0.041)
+   vs placebo shift +91 d            +1.99 pt [95% CI +1.02, +2.98] wins 16/20 (sign p 0.012)   (placebo itself   8.52% (sd 1.95, stuck 12/20))
+   vs placebo shift +182 d           +3.22 pt [95% CI +2.25, +4.12] wins 19/20 (sign p 0.000)   (placebo itself   7.29% (sd 2.02, stuck 15/20))
+   vs placebo shift +273 d           +2.72 pt [95% CI +1.67, +3.71] wins 15/20 (sign p 0.041)   (placebo itself   7.78% (sd 2.14, stuck 14/20))
+   vs placebo reversed               +3.35 pt [95% CI +2.31, +4.28] wins 16/20 (sign p 0.012)   (placebo itself   7.16% (sd 2.04, stuck 14/20))
+   vs placebo timed to ETH vol       +3.70 pt [95% CI +2.87, +4.42] wins 19/20 (sign p 0.000)   (placebo itself   6.80% (sd 1.50, stuck 16/20))
+   vs placebo timed against ETH vol  +2.62 pt [95% CI +1.64, +3.62] wins 19/20 (sign p 0.000)   (placebo itself   7.89% (sd 2.08, stuck 15/20))
+   vs mean of all 6 placebos: +2.93 pt, wins 20/20
+   where it comes from (cell - reference, mean over hurdles; APY terms in pt/yr):
+     fee income             32.682 vs     31.971  diff   +0.711
+     rebalancing cost       13.882 vs     13.594  diff   +0.288
+     arb take                2.922 vs      2.664  diff   +0.258
+     trades              40980.800 vs  32648.500  diff +8332.300
+     mean tracking gap       3.573 vs      1.717  diff   +1.857
+     stuck runs: cell 8/20, reference 2/20
+     vs reference on the 11 hurdles where neither is stuck: +2.07 pt, wins 11/11
+
+== Selected cell 5: base 0.550% k -2 knee 0bp k2 +0 floor 0.00%  (time-averaged fee 0.496%)
+   real depeg signal:      10.38% (sd 1.02, stuck 18/20)
+   vs reference:          +1.54 pt [95% CI +0.91, +2.00] wins 19/20 (sign p 0.000)
+   vs flat 0.500% (same avg fee): +3.07 pt [95% CI +2.12, +3.97] wins 16/20 (sign p 0.012)
+   vs placebo shift +91 d            +2.95 pt [95% CI +2.07, +3.86] wins 19/20 (sign p 0.000)   (placebo itself   7.43% (sd 1.85, stuck 20/20))
+   vs placebo shift +182 d           +5.27 pt [95% CI +4.76, +5.65] wins 20/20 (sign p 0.000)   (placebo itself   5.11% (sd 0.22, stuck 20/20))
+   vs placebo shift +273 d           +4.49 pt [95% CI +4.02, +4.86] wins 20/20 (sign p 0.000)   (placebo itself   5.89% (sd 0.20, stuck 20/20))
+   vs placebo reversed               +3.09 pt [95% CI +2.14, +4.03] wins 20/20 (sign p 0.000)   (placebo itself   7.29% (sd 2.07, stuck 15/20))
+   vs placebo timed to ETH vol       +4.60 pt [95% CI +4.10, +5.04] wins 20/20 (sign p 0.000)   (placebo itself   5.78% (sd 0.34, stuck 20/20))
+   vs placebo timed against ETH vol  +2.83 pt [95% CI +2.16, +3.44] wins 19/20 (sign p 0.000)   (placebo itself   7.55% (sd 1.27, stuck 20/20))
+   vs mean of all 6 placebos: +3.87 pt, wins 20/20
+   where it comes from (cell - reference, mean over hurdles; APY terms in pt/yr):
+     fee income             30.679 vs     31.971  diff   -1.291
+     rebalancing cost       13.333 vs     13.594  diff   -0.261
+     arb take                3.696 vs      2.664  diff   +1.032
+     trades              75682.850 vs  32648.500  diff +43034.350
+     mean tracking gap       5.319 vs      1.717  diff   +3.602
+     stuck runs: cell 18/20, reference 2/20
+

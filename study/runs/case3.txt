@@ -1,0 +1,188 @@
+== Path noise: each corner at five arbitrage entry hurdles (1.0 .. 2.0 bp; baseline 1.5 bp)
+corner                                      YB APY min..max  spread    YB par min..max  spread
+case1_first_propamm                        6.68%..  8.54%   1.86pt   6.68%..  8.54%   1.86pt
+control_case1_params_oracle_tape           6.90%..  8.47%   1.57pt   7.45%..  9.03%   1.58pt
+case2_repro                                8.03%..  9.90%   1.88pt   8.58%.. 10.45%   1.87pt
+nov21_policy1508_yb_current                5.82%..  9.48%   3.67pt   5.82%..  9.48%   3.67pt
+nov21_policy1525_yb_prop60                 5.89%..  8.38%   2.49pt   6.45%..  8.94%   2.50pt
+nov21_policy1508aware_yb_current           5.79%..  9.97%   4.18pt   6.33%.. 10.51%   4.18pt
+
+== Nov 21 separation: fee policy x YieldBasis settings (baseline hurdle; mean over the 5 hurdles in brackets)
+                               |      YB prop 60 (don 1.30%, relev 1.50%) |      YB current (don 0.90%, relev 1.40%)
+1508 fees (peg-unaware)        | YB   7.90% [  7.67%] par   7.90% | YB   9.48% [  7.87%] par   9.48%
+1508 params, peg-aware fees    | YB   7.45% [  7.67%] par   7.98% | YB   9.97% [  8.59%] par  10.51%
+1525 fees (peg-aware)          | YB   6.94% [  6.86%] par   7.49% | YB   8.40% [  8.83%] par   8.96%
+
+1508 fees (peg-unaware)        worst-60d   1.29% ->   2.62%  max 7d gap   8.98% ->  22.96%  trades 42974 -> 46773
+1508 params, peg-aware fees    worst-60d  -9.88% ->  -8.69%  max 7d gap   9.99% ->  15.26%  trades 44881 -> 48524
+1525 fees (peg-aware)          worst-60d -10.43% ->  -8.73%  max 7d gap   6.49% ->   8.58%  trades 31193 -> 31613
+
+== Peg-aware price-scale driver (driver_crvusd = 1) on case 2
+  yb_apy                   case 2   8.40%  driver peg-aware   8.03%  diff -0.37 pt
+  yb_apy_par               case 2   8.96%  driver peg-aware   8.59%  diff -0.37 pt
+  apy_net                  case 2   9.00%  driver peg-aware   8.80%  diff -0.20 pt
+  yb_apy_gm60_worst        case 2  -8.73%  driver peg-aware -10.68%  diff -1.95 pt
+  max_7d_rel_price_diff    case 2   8.58%  driver peg-aware   9.17%  diff +0.59 pt
+  identity check: case 3 evaluator at peg_k = 0 reproduces case 2 bit for bit: True
+
+== Case 3 grid, peg-aware fees: YB APY (book at the aggregator). Rows base_fee, columns peg_k (fee move per unit depeg)
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     5.46%    5.53%    5.54%    5.74%    5.56%    5.32%    4.76%    3.71%
+ 0.50%    10.95%    6.22%    6.68%    6.42%    6.04%    5.86%    4.17%    3.43%
+ 0.60%     9.55%    9.53%    9.21%    8.40%    7.59%    7.37%    6.69%    7.63%
+ 0.70%     7.52%    6.82%    6.54%    6.01%    5.50%    5.43%    4.28%    5.16%
+ 0.80%     6.19%    4.86%    4.48%    3.98%    3.38%    2.71%    1.65%    1.86%
+ 0.90%     2.99%    2.90%    1.92%    1.90%    1.08%    0.67%    1.27%    0.13%
+
+== Case 3 grid, peg-aware fees: YB APY at crvUSD par. Rows base_fee, columns peg_k (fee move per unit depeg)
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     5.93%    6.00%    6.03%    6.26%    6.08%    5.87%    5.27%    4.25%
+ 0.50%    11.46%    6.71%    7.20%    6.94%    6.58%    6.40%    4.70%    3.97%
+ 0.60%    10.10%   10.07%    9.77%    8.96%    8.15%    7.93%    7.25%    8.19%
+ 0.70%     8.05%    7.37%    7.08%    6.56%    6.05%    5.98%    4.83%    5.70%
+ 0.80%     6.73%    5.41%    5.02%    4.52%    3.92%    3.24%    2.17%    2.35%
+ 0.90%     3.52%    3.43%    2.44%    2.41%    1.60%    1.16%    1.77%    0.61%
+
+== Case 3 grid, peg-aware fees: LP net APY. Rows base_fee, columns peg_k (fee move per unit depeg)
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     4.78%    4.97%    5.10%    5.39%    5.38%    5.26%    5.02%    4.96%
+ 0.50%     8.84%    5.66%    6.01%    6.01%    5.92%    6.17%    4.96%    4.65%
+ 0.60%     9.24%    9.19%    9.18%    9.00%    8.72%    8.69%    8.41%    8.44%
+ 0.70%     8.52%    8.34%    8.33%    8.23%    8.00%    7.95%    7.53%    7.59%
+ 0.80%     7.94%    7.66%    7.56%    7.39%    7.16%    6.94%    6.62%    6.48%
+ 0.90%     6.96%    6.98%    6.69%    6.61%    6.38%    6.24%    6.33%    5.88%
+
+== Case 3 grid, peg-aware fees: arbitrage trades. Rows base_fee, columns peg_k (fee move per unit depeg)
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%    124586    85001    70215    61510    58773    56693    54611    51233
+ 0.50%     88294    63082    52804    47582    45369    43097    42059    40736
+ 0.60%     64807    43868    35157    31613    29798    29690    28016    27424
+ 0.70%     49732    32991    26694    24338    23403    22778    21611    20747
+ 0.80%     39860    25166    20587    18883    17942    17204    16510    15982
+ 0.90%     31114    19440    15774    14828    14065    13741    13499    12518
+
+== Best peg_k per base fee vs peg_k = 0 (case 2's 5-hurdle YB APY spread, for scale: 1.88 pt)
+  base 0.40%: k=0   5.74% / par   6.26%; best k +0.0 -> +0.00 pt; best-par k +0.0 -> +0.00 pt
+  base 0.50%: k=0   6.42% / par   6.94%; best k -2.0 -> +4.54 pt; best-par k -2.0 -> +4.52 pt
+  base 0.60%: k=0   8.40% / par   8.96%; best k -2.0 -> +1.15 pt; best-par k -2.0 -> +1.14 pt
+  base 0.70%: k=0   6.01% / par   6.56%; best k -2.0 -> +1.51 pt; best-par k -2.0 -> +1.48 pt
+  base 0.80%: k=0   3.98% / par   4.52%; best k -2.0 -> +2.21 pt; best-par k -2.0 -> +2.21 pt
+  base 0.90%: k=0   1.90% / par   2.41%; best k -2.0 -> +1.08 pt; best-par k -2.0 -> +1.12 pt
+
+== Base-fee sweeps of three arms (case 2's other parameters): YB APY / at par
+  base |     peg-aware fees (k=0) |         peg-unaware fees |  peg-aware fees + driver
+ 0.40% |   5.74% /   6.26% |   5.41% /   5.41% |   5.70% /   6.22%
+ 0.50% |   6.42% /   6.94% |   6.20% /   6.20% |   6.59% /   7.11%
+ 0.60% |   8.40% /   8.96% |   8.39% /   8.39% |   8.03% /   8.59%
+ 0.70% |   6.01% /   6.56% |   6.17% /   6.17% |   5.54% /   6.08%
+ 0.80% |   3.98% /   4.52% |   3.75% /   3.75% |   3.27% /   3.81%
+ 0.90% |   1.90% /   2.41% |   1.66% /   1.66% |   1.42% /   1.92%
+  best / mean over base fees, yb_apy_par: peg-aware 8.96 / 5.94  peg-unaware 8.39 / 5.27  +driver 8.59 / 5.62
+  best / mean over base fees, yb_apy    : peg-aware 8.40 / 5.41  peg-unaware 8.39 / 5.27  +driver 8.03 / 5.09
+
+== ROBUST (5 entry hurdles per candidate, paired by hurdle). Mean over hurdles; wins = hurdles where A > B
+-- Nov 21 separation, YB APY (mean over hurdles)
+  1508 fees, peg-unaware   YB prop 60   7.67% -> YB current   7.87%: current - prop60 +0.20 pt (wins 3/5, range -2.62..+2.19); LP net -0.82 pt (wins 3/5, range -2.98..+0.79)
+  1508 params, peg-aware   YB prop 60   7.67% -> YB current   8.59%: current - prop60 +0.92 pt (wins 4/5, range -2.68..+2.53); LP net -0.11 pt (wins 4/5, range -2.58..+0.68)
+  1525 fees, peg-aware     YB prop 60   6.86% -> YB current   8.83%: current - prop60 +1.97 pt (wins 5/5, range +1.46..+2.58); LP net +0.77 pt (wins 5/5, range +0.57..+0.91)
+  policy 1525 - 1508 at YB prop 60: YB -0.81 pt (wins 0/5, range -1.17..-0.16); at par -0.26 pt (wins 1/5, range -0.62..+0.40)
+  policy 1525 - 1508 at YB current: YB +0.96 pt (wins 2/5, range -1.16..+3.99); at par +1.51 pt (wins 2/5, range -0.60..+4.53)
+
+-- Case 3 grid, mean YB APY over 5 hurdles. Rows base_fee, columns peg_k
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     5.69%    5.78%    5.88%    5.74%    5.52%    5.21%    4.85%    3.90%
+ 0.50%     7.25%    7.06%    8.40%    7.82%    6.53%    6.25%    4.16%    3.42%
+ 0.60%     9.70%    9.41%    9.20%    8.83%    8.06%    7.55%    5.78%    4.95%
+ 0.70%     7.46%    7.26%    6.87%    6.58%    5.58%    5.12%    4.32%    5.26%
+ 0.80%     5.49%    5.09%    4.69%    3.95%    3.32%    2.61%    1.88%    1.91%
+ 0.90%     3.53%    2.95%    2.50%    1.71%    1.21%    0.72%    0.76%    0.29%
+
+-- Case 3 grid, mean YB APY at par over 5 hurdles. Rows base_fee, columns peg_k
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     6.16%    6.26%    6.38%    6.23%    6.02%    5.73%    5.37%    4.44%
+ 0.50%     7.76%    7.58%    8.94%    8.35%    7.07%    6.80%    4.70%    3.96%
+ 0.60%    10.24%    9.95%    9.75%    9.38%    8.62%    8.10%    6.34%    5.50%
+ 0.70%     7.99%    7.81%    7.42%    7.14%    6.13%    5.67%    4.87%    5.80%
+ 0.80%     6.03%    5.63%    5.24%    4.49%    3.85%    3.14%    2.41%    2.41%
+ 0.90%     4.07%    3.48%    3.02%    2.21%    1.72%    1.21%    1.25%    0.78%
+
+-- Case 3 grid, mean LP net APY over 5 hurdles. Rows base_fee, columns peg_k
+  base      -2.0     -1.0     -0.5      0.0      0.5      1.0      2.0      4.0
+ 0.40%     4.93%    5.14%    5.35%    5.31%    5.36%    5.24%    5.18%    4.92%
+ 0.50%     6.49%    6.51%    7.40%    7.23%    6.38%    6.38%    5.10%    4.82%
+ 0.60%     9.13%    9.14%    9.24%    9.12%    8.78%    8.62%    7.58%    6.78%
+ 0.70%     8.49%    8.49%    8.41%    8.36%    8.00%    7.77%    7.54%    7.57%
+ 0.80%     7.74%    7.72%    7.63%    7.37%    7.15%    6.90%    6.63%    6.49%
+ 0.90%     7.13%    7.02%    6.87%    6.54%    6.39%    6.20%    6.15%    5.89%
+
+-- Case 3: each peg_k vs peg_k = 0 at the same base fee, YB APY paired by hurdle
+  base 0.40%:
+     k -2.0: YB -0.05 pt (wins 1/5, range -0.39..+0.46)  par -0.08 pt (wins 1/5, range -0.44..+0.44)
+     k -1.0: YB +0.04 pt (wins 2/5, range -0.38..+0.58)  par +0.02 pt (wins 2/5, range -0.44..+0.57)
+     k -0.5: YB +0.14 pt (wins 3/5, range -0.19..+0.51)  par +0.15 pt (wins 3/5, range -0.23..+0.51)
+     k +0.5: YB -0.22 pt (wins 1/5, range -0.48..+0.11)  par -0.21 pt (wins 1/5, range -0.48..+0.15)
+     k +1.0: YB -0.53 pt (wins 0/5, range -1.09..-0.08)  par -0.51 pt (wins 0/5, range -1.13..-0.06)
+     k +2.0: YB -0.89 pt (wins 0/5, range -1.15..-0.69)  par -0.86 pt (wins 0/5, range -1.16..-0.62)
+     k +4.0: YB -1.84 pt (wins 0/5, range -2.18..-1.57)  par -1.79 pt (wins 0/5, range -2.16..-1.49)
+  base 0.50%:
+     k -2.0: YB -0.57 pt (wins 3/5, range -4.64..+4.54)  par -0.60 pt (wins 2/5, range -4.70..+4.52)
+     k -1.0: YB -0.76 pt (wins 2/5, range -3.76..+0.32)  par -0.77 pt (wins 2/5, range -3.78..+0.31)
+     k -0.5: YB +0.58 pt (wins 5/5, range +0.18..+0.84)  par +0.58 pt (wins 5/5, range +0.18..+0.84)
+     k +0.5: YB -1.29 pt (wins 0/5, range -4.74..-0.31)  par -1.28 pt (wins 0/5, range -4.76..-0.29)
+     k +1.0: YB -1.57 pt (wins 0/5, range -5.26..-0.36)  par -1.55 pt (wins 0/5, range -5.27..-0.34)
+     k +2.0: YB -3.66 pt (wins 0/5, range -6.61..-1.33)  par -3.65 pt (wins 0/5, range -6.61..-1.31)
+     k +4.0: YB -4.40 pt (wins 0/5, range -7.16..-2.32)  par -4.39 pt (wins 0/5, range -7.17..-2.30)
+  base 0.60%:
+     k -2.0: YB +0.88 pt (wins 5/5, range +0.43..+1.15)  par +0.87 pt (wins 5/5, range +0.43..+1.14)
+     k -1.0: YB +0.58 pt (wins 4/5, range -0.02..+1.12)  par +0.57 pt (wins 4/5, range -0.02..+1.11)
+     k -0.5: YB +0.37 pt (wins 3/5, range -0.33..+0.81)  par +0.37 pt (wins 3/5, range -0.33..+0.81)
+     k +0.5: YB -0.77 pt (wins 0/5, range -1.23..-0.42)  par -0.76 pt (wins 0/5, range -1.23..-0.40)
+     k +1.0: YB -1.28 pt (wins 0/5, range -1.58..-1.03)  par -1.27 pt (wins 0/5, range -1.56..-1.03)
+     k +2.0: YB -3.04 pt (wins 0/5, range -6.23..-1.71)  par -3.04 pt (wins 0/5, range -6.22..-1.71)
+     k +4.0: YB -3.87 pt (wins 0/5, range -7.26..-0.77)  par -3.88 pt (wins 0/5, range -7.26..-0.77)
+  base 0.70%:
+     k -2.0: YB +0.88 pt (wins 5/5, range +0.22..+1.98)  par +0.85 pt (wins 5/5, range +0.19..+1.96)
+     k -1.0: YB +0.68 pt (wins 5/5, range +0.23..+1.25)  par +0.68 pt (wins 5/5, range +0.23..+1.24)
+     k -0.5: YB +0.29 pt (wins 4/5, range -0.26..+0.70)  par +0.28 pt (wins 4/5, range -0.26..+0.70)
+     k +0.5: YB -1.00 pt (wins 0/5, range -1.78..-0.11)  par -1.01 pt (wins 0/5, range -1.79..-0.11)
+     k +1.0: YB -1.46 pt (wins 0/5, range -2.26..-0.59)  par -1.47 pt (wins 0/5, range -2.27..-0.59)
+     k +2.0: YB -2.26 pt (wins 0/5, range -2.72..-1.65)  par -2.27 pt (wins 0/5, range -2.73..-1.66)
+     k +4.0: YB -1.32 pt (wins 0/5, range -2.36..-0.70)  par -1.34 pt (wins 0/5, range -2.38..-0.71)
+  base 0.80%:
+     k -2.0: YB +1.54 pt (wins 5/5, range +0.82..+2.21)  par +1.54 pt (wins 5/5, range +0.83..+2.21)
+     k -1.0: YB +1.14 pt (wins 5/5, range +0.46..+1.49)  par +1.14 pt (wins 5/5, range +0.46..+1.50)
+     k -0.5: YB +0.75 pt (wins 5/5, range +0.38..+1.42)  par +0.75 pt (wins 5/5, range +0.38..+1.42)
+     k +0.5: YB -0.63 pt (wins 0/5, range -0.87..-0.24)  par -0.63 pt (wins 0/5, range -0.88..-0.24)
+     k +1.0: YB -1.33 pt (wins 0/5, range -1.39..-1.26)  par -1.34 pt (wins 0/5, range -1.40..-1.27)
+     k +2.0: YB -2.07 pt (wins 0/5, range -2.67..-1.62)  par -2.08 pt (wins 0/5, range -2.69..-1.63)
+     k +4.0: YB -2.04 pt (wins 0/5, range -3.05..-1.29)  par -2.08 pt (wins 0/5, range -3.07..-1.33)
+  base 0.90%:
+     k -2.0: YB +1.82 pt (wins 5/5, range +1.08..+2.22)  par +1.86 pt (wins 5/5, range +1.12..+2.26)
+     k -1.0: YB +1.25 pt (wins 5/5, range +1.00..+1.63)  par +1.27 pt (wins 5/5, range +1.03..+1.66)
+     k -0.5: YB +0.80 pt (wins 5/5, range +0.02..+1.14)  par +0.81 pt (wins 5/5, range +0.04..+1.14)
+     k +0.5: YB -0.50 pt (wins 0/5, range -0.82..-0.09)  par -0.49 pt (wins 0/5, range -0.81..-0.08)
+     k +1.0: YB -0.99 pt (wins 0/5, range -1.52..-0.28)  par -1.00 pt (wins 0/5, range -1.52..-0.29)
+     k +2.0: YB -0.94 pt (wins 0/5, range -1.61..-0.58)  par -0.96 pt (wins 0/5, range -1.62..-0.59)
+     k +4.0: YB -1.42 pt (wins 0/5, range -2.37..-0.55)  par -1.43 pt (wins 0/5, range -2.38..-0.56)
+
+-- Arms at each base fee (peg_k = 0), paired by hurdle: A = peg-aware fees (case 2 design)
+  base 0.40%: aware   5.74% / par   6.23%; unaware   5.72%; +driver   5.82%
+     aware - unaware, at par: +0.51 pt (wins 5/5, range +0.11..+0.92);  at market: +0.02 pt (wins 3/5, range -0.36..+0.40)
+     driver peg-aware - aware: YB +0.09 pt (wins 3/5, range -0.07..+0.33)
+  base 0.50%: aware   7.82% / par   8.35%; unaware   6.97%; +driver   7.73%
+     aware - unaware, at par: +1.38 pt (wins 5/5, range +0.41..+3.80);  at market: +0.85 pt (wins 4/5, range -0.11..+3.25)
+     driver peg-aware - aware: YB -0.09 pt (wins 2/5, range -0.39..+0.17)
+  base 0.60%: aware   8.83% / par   9.38%; unaware   7.33%; +driver   8.37%
+     aware - unaware, at par: +2.05 pt (wins 5/5, range +0.57..+5.31);  at market: +1.50 pt (wins 5/5, range +0.01..+4.77)
+     driver peg-aware - aware: YB -0.46 pt (wins 0/5, range -0.91..-0.17)
+  base 0.70%: aware   6.58% / par   7.14%; unaware   5.90%; +driver   6.04%
+     aware - unaware, at par: +1.23 pt (wins 5/5, range +0.39..+2.49);  at market: +0.68 pt (wins 3/5, range -0.16..+1.93)
+     driver peg-aware - aware: YB -0.55 pt (wins 1/5, range -1.16..+0.33)
+  base 0.80%: aware   3.95% / par   4.49%; unaware   3.45%; +driver   3.60%
+     aware - unaware, at par: +1.04 pt (wins 5/5, range +0.50..+1.87);  at market: +0.50 pt (wins 4/5, range -0.03..+1.32)
+     driver peg-aware - aware: YB -0.35 pt (wins 0/5, range -0.70..-0.06)
+  base 0.90%: aware   1.71% / par   2.21%; unaware   1.75%; +driver   1.48%
+     aware - unaware, at par: +0.46 pt (wins 4/5, range -0.08..+0.88);  at market: -0.04 pt (wins 3/5, range -0.58..+0.37)
+     driver peg-aware - aware: YB -0.22 pt (wins 2/5, range -0.69..+0.11)
+
+-- Best cell by mean YB APY: base 0.60%, peg_k -2.0:   9.70% vs case 2 (0.60%, 0)   8.83%: +0.88 pt (wins 5/5, range +0.43..+1.15)

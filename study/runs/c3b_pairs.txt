@@ -1,0 +1,15 @@
+== Does the regime knee or the floor add anything? (validation, paired by hurdle)
+   knee 15 bp vs linear, both base 0.55% k -3:       +0.21 pt [95% CI +0.14, +0.27] wins 19/20 (sign p 0.000)
+   knee 25 bp vs linear, both base 0.55% k -2:       +0.08 pt [95% CI +0.02, +0.15] wins 14/20 (sign p 0.115)
+   k -4 with floor 0.50% vs linear k -3 (no floor):  -0.08 pt [95% CI -0.35, +0.18] wins  8/20 (sign p 0.503)  stuck 8/20 vs 20/20
+
+== LP side vs YB side (mean over validation hurdles, %/yr)
+               YB APY  LP net  xcp gr donated  vp apy
+   reference     8.84    9.09   12.85   0.892   10.09
+   cell 1       10.80    9.14    9.02   0.873   10.14
+   cell 2       10.59    8.92   10.03   0.874    9.92
+   cell 3       10.45    8.92   10.78   0.870    9.92
+   cell 4       10.50    9.33   12.01   0.883   10.32
+   cell 5       10.38    8.89   11.22   0.872    9.88
+
+== Selection shrinkage, top cell: discovery 10.96% (vs ref +2.12 pt) -> validation 10.80% (vs ref +1.96 pt)

@@ -1,0 +1,51 @@
+# Case 1: the first propAMM. yb-WETH under Curve ownership vote 1508 (executed 2026-10-29 11:38 UTC) + YieldBasis
+# proposal 60, on the same finalist inputs and harness settings as case 2 (study/configs/case2_repro.toml).
+#
+# Every value below was read on chain (study/CASES.md):
+#   policy  YBOraclizedPolicy 0xAEa95d551154443E73565bE724d59D63d72f8A7d, constructor config:
+#           fee    base 50 bp, capture 0.675, fallback 175 bp, relax 300 s
+#           driver EMA half-lives 4800 / 9600 s, trend gate 70 bp, step cap 50 bp, report lifetime 5400 s
+#   pool    RPF 43% (set by vote 1508; read at block 26316189), A = 5, ma_time 600 s half-life, donation share cap 10%
+#   LevAMM  rate 824454591 / s = 2.60% on the crvUSD debt -> pool donation APY 1.30%; releverage fee 150 bp
+#           (rate() / fee() at blocks 26316189, 26380784, 26463338)
+#
+# Difference from case 2 beyond the parameters: the 1508 policy has no BANK (crvUSD aggregator) and prices fees off
+# the USD report as is, so this case reads the same block tape without its rate-oracle arrays
+# (tools/make_usd_report_tape.py: price/arb_price identical; the arbitrageur and the LevAMM still trade at the crvUSD price).
+[run]
+id = "ep_case1_2025-06-01"
+evaluator = "../../curve-fx-sim/curve-fx-arb-harness/build/report-lean/arb_evaluator_f64"
+template = "../../curve-fx-sim/curve-fx-optimization/configs/templates/ethusd-yb-weth-live-20250324.json"
+batch_size = 1
+workers = 1
+metric_fields = ["pool_nav_vs_hold", "arb_pnl_coin0", "lp_fee_coin0", "apy", "apy_net", "apy_net_gm60", "trades", "n_rebalances", "max_7d_rel_price_diff", "tw_avg_pool_fee", "donated_apy", "xcp_growth_apy", "oracle_refreshes", "yb_apy", "yb_apy_gm30", "yb_apy_gm60", "yb_apy_gm60_worst", "yb_final_growth", "yb_apy_par", "yb_final_growth_par", "yb_par_valid", "yb_external_growth_eth", "yb_external_max_drawdown_hourly", "yb_releverage_trades", "yb_levamm_profit_coin0", "arb_offered_report_trades", "arb_withheld_report_trades", "early_stop_ts", "elapsed_ms"]
+
+[session]
+event_mode = "block"
+event_cursor = "fast_skip"
+arb_settle_offset_s = 1
+start_time = 1742774400
+end_time = 1794182388  # the tape's last slot, 2026-11-09 23:59:47 UTC, + 1 s
+dustswap_freq_s = 3600
+yb_releverage_fee = 0.015
+yb_cash_multiplier = 3.0
+yb_execution_bps = 5.0
+yb_min_net_profit_coin0 = 1.0
+yb_self_touch = false
+early_stop_max_7d_rel_price_diff = 0  # one trajectory: run the whole history
+excluded_time_ranges = [[1793304000, 1793347200]]  # 2026-10-29 20:00 .. 10-30 08:00 UTC: Binance-hack anomaly (crvUSD to -131 bp, LT pricePerShare +3.9%); study/THESIS.md
+
+[scenario]
+id = "ethusd-crvusd-blocks-usd-report"
+block_tape = "../inputs/ep/ep_case1_2025-06-01.npz"
+price_feed = "../../curve-fx-sim/curve-fx-optimization/data/market/pyth/ethusd-20261109/reports-20250324-20261109.npz"
+yb_mode = "active_2l"
+
+[compiled_policy]
+id = "report_lean"
+header = "../../curve-fx-sim/twocrypto-cpp/include/pools/twocrypto_fx/policies/report_lean.hpp"
+parameter_names = ["base_fee", "capture", "fallback_fee", "relax_time_s", "fast_half_life_s", "slow_half_life_s", "trend_gate", "step_cap", "report_lifetime_s"]
+
+[candidate.defaults]
+policy_params = [0.005, 0.675, 0.0175, 300.0, 4800.0, 9600.0, 0.007, 0.005, 5400.0]
+pool = { donation_apy = 0.013, adjustment_step_max = 0.005, ma_time = 865, initial_donation_days = 0, donation_frequency = 86400, donation_coins_ratio = 0.5, reserved_profit_fraction = 0.43, donation_shares_max_ratio = 0.1, costs = { entry_edge_bps = 1.5, arb_fee_bps = 0.0, gas_coin0 = 0.0, report_coin0 = 0.0 }, run = { arb_report_offset = 2003, keeper_report = 3, arb_report_rate = 1.0, arb_settle_offset_s = 1, driver_crvusd = 0, yb_releverage_fee = 0.015 } }

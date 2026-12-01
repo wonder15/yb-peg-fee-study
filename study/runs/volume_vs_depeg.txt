@@ -1,0 +1,20 @@
+== 1. Observational, case 2 (1525, base 0.60%), full window: per-hour averages binned by the crvUSD depeg
+       depeg  hours trades/day ETH vol %/yr  trades/day at matched vol
+    < -50 bp     71      233.2        149.6
+    -50..-25    254      100.1         69.3
+    -25..-10   1427       63.3         49.0
+     -10..-3   3462       39.8         38.1
+ >= -3 (peg)   9054       53.9         46.4
+   volatility-matched comparison (each depeg bin vs peg hours in the same ETH-volatility quartile):
+       < -50 bp: trades per hour / peg trades per hour at the same ETH vol = 1.67
+       -50..-25: trades per hour / peg trades per hour at the same ETH vol = 1.00
+       -25..-10: trades per hour / peg trades per hour at the same ETH vol = 1.11
+        -10..-3: trades per hour / peg trades per hour at the same ETH vol = 0.98
+
+== 2. Causal (episode A/B): same market and fee settings; only the crvUSD rate differs from T0 on
+episode                       depeg mean/min | case 1 (1508) trades real/$1 |  case 2 (1525)
+2026-01-25 Feb-2026 depeg     -25.2 /   -202 |                         0.53 |           1.01
+2026-06-01 Jun-2026 depeg      -8.1 /    -29 |                         0.80 |           0.97
+2026-10-01 Oct-2026 depeg      -7.3 /    -16 |                         0.91 |           0.86
+2025-06-01 placebo             +0.3 /     -3 |                         0.93 |           0.96
+2025-08-01 placebo             -0.2 /     -2 |                         1.04 |           1.01

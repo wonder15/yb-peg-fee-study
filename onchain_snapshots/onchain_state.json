@@ -1,0 +1,47 @@
+[
+ {
+  "label": "before 1508 (2026-10-28 12:00 UTC)",
+  "ts": 1793188800,
+  "block": 26291087,
+  "rate_per_s": 3170979198,
+  "rate_apr": 0.099999999988128,
+  "pool_donation_apy": 0.049999999994064,
+  "releverage_fee": 0.013
+ },
+ {
+  "label": "after 1508 + YB60 (2026-11-01 00:00 UTC)",
+  "ts": 1793491200,
+  "block": 26316189,
+  "rate_per_s": 824454591,
+  "rate_apr": 0.025999999981776,
+  "pool_donation_apy": 0.012999999990888,
+  "releverage_fee": 0.015
+ },
+ {
+  "label": "mid case 1 (2026-11-10 00:00 UTC)",
+  "ts": 1794268800,
+  "block": 26380784,
+  "rate_per_s": 824454591,
+  "rate_apr": 0.025999999981776,
+  "pool_donation_apy": 0.012999999990888,
+  "releverage_fee": 0.015
+ },
+ {
+  "label": "before 1525 (2026-11-21 12:00 UTC)",
+  "ts": 1795262400,
+  "block": 26463338,
+  "rate_per_s": 824454591,
+  "rate_apr": 0.025999999981776,
+  "pool_donation_apy": 0.012999999990888,
+  "releverage_fee": 0.015
+ },
+ {
+  "label": "after 1525 (2026-11-24 00:00 UTC)",
+  "ts": 1795478400,
+  "block": 26481282,
+  "rate_per_s": 570776255,
+  "rate_apr": 0.01799999997768,
+  "pool_donation_apy": 0.00899999998884,
+  "releverage_fee": 0.014
+ }
+]
